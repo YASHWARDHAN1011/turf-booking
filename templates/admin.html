@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Turf Bookings</title>
+</head>
+<body>
+
+    <h1>📋 All Turf Bookings</h1>
+
+    <!-- Date Filter -->
+    <form method="GET" action="/admin">
+        <label>Filter by date:</label>
+        <input type="date" name="date" value="{{ selected_date }}">
+        <button type="submit">Filter</button>
+        <a href="/admin">Reset</a>
+    </form>
+
+    <br><br>
+
+    <!-- Bookings Table -->
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Date</th>
+            <th>Slot</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.date }}</td>
+            <td>{{ b.slot }}</td>
+            <td>{{ b.name }}</td>
+            <td>
+                <form action="/delete/{{ b.id }}" method="POST"
+                      onsubmit="return confirm('Are you sure you want to delete this booking?');">
+                    <button type="submit">❌ Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
+

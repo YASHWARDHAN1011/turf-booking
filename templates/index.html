@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Turf Booking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="light">
+
+    <!-- Theme Toggle -->
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <div class="container">
+        <h1>🏟 Turf Booking System</h1>
+        <p class="subtitle">
+            Book turf slots easily. Simple, fast, no conflicts.
+        </p>
+
+        <label>Select Date</label>
+        <input type="date" id="date">
+
+        <button class="primary-btn" onclick="loadSlots()">Show Slots</button>
+
+        <div id="slots" class="slots"></div>
+    </div>
+
+<script>
+function toggleTheme() {
+    const body = document.body;
+    body.classList.toggle("dark");
+    body.classList.toggle("light");
+}
+
+function loadSlots() {
+    const date = document.getElementById("date").value;
+    if (!date) {
+        alert("Select a date first");
+        return;
+    }
+
+    const slotsDiv = document.getElementById("slots");
+    slotsDiv.innerHTML = "<p>Loading slots…</p>";
+
+    fetch(`/slots/${date}`)
+        .then(res => res.json())
+        .then(data => {
+            slotsDiv.innerHTML = "";
+
+            const slots = Array.isArray(data) ? data : data.slots;
+
+            if (!slots || slots.length === 0) {
+                slotsDiv.innerHTML = "<p>No slots available.</p>";
+                return;
+            }
+
+            slots.forEach(slot => {
+                const btn = document.createElement("button");
+                btn.innerText = slot;
+                btn.className = "slot-btn";
+                btn.onclick = () => bookSlot(date, slot);
+                slotsDiv.appendChild(btn);
+            });
+        });
+}
+
+
+function bookSlot(date, slot) {
+    const name = prompt("Enter your name");
+    if (!name) return;
+
+    fetch("/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, slot, name })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadSlots();
+    });
+}
+</script>
+
+</body>
+</html>

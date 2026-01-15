@@ -1,0 +1,146 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Smooth theme transitions */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button, input {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* THEMES */
+body.light {
+    background-color: #f4f6f8;
+    color: #111;
+}
+
+body.dark {
+    background-color: #121212;
+    color: #f1f1f1;
+}
+
+/* THEME BUTTON */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #2f80ff;
+    color: white;
+    font-size: 16px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+body.dark .container {
+    background: #1e1e1e;
+}
+
+/* TEXT */
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+label {
+    font-size: 14px;
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+.primary-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2f80ff;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.primary-btn:hover {
+    background: #1c6fe5;
+}
+
+/* SLOTS */
+.slots {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.slot-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #20c997;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.slot-btn:hover {
+    background: #18b488;
+}
+
+.slot-btn {
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.slot-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+body.dark .slot-btn {
+    color: #000;
+}
+
